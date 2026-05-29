@@ -1,0 +1,17 @@
+# Slow SYN scan (lower threshold over longer window)
+alert tcp any any -> $HOME_NET any (msg:"LOCAL Slow TCP SYN scan"; flags:S,12; threshold:type both, track by_src, count 10, seconds 300; classtype:network-scan; priority:2; sid:1000011; rev:1;)
+
+# NULL scan (no flags set)
+alert tcp any any -> $HOME_NET any (msg:"LOCAL TCP NULL scan"; flags:0; threshold:type both, track by_src, count 5, seconds 60; classtype:network-scan; priority:2; sid:1000012; rev:1;)
+
+# FIN scan
+alert tcp any any -> $HOME_NET any (msg:"LOCAL TCP FIN scan"; flags:F,12; threshold:type both, track by_src, count 5, seconds 60; classtype:network-scan; priority:2; sid:1000013; rev:1;)
+
+# XMAS scan (FIN+PSH+URG)
+alert tcp any any -> $HOME_NET any (msg:"LOCAL TCP XMAS scan"; flags:FPU,12; threshold:type both, track by_src, count 5, seconds 60; classtype:network-scan; priority:2; sid:1000014; rev:1;)
+
+# UDP scan
+alert udp any any -> $HOME_NET any (msg:"LOCAL UDP scan"; threshold:type both, track by_src, count 30, seconds 60; classtype:network-scan; priority:2; sid:1000015; rev:1;)
+
+# ICMP ping sweep
+alert icmp any any -> $HOME_NET any (msg:"LOCAL ICMP ping sweep"; itype:8; threshold:type both, track by_src, count 10, seconds 30; classtype:network-scan; priority:3; sid:1000016; rev:1;)
